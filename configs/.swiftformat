@@ -1,0 +1,24 @@
+# SwiftFormat configuration from Clean Code Playbook Kit 0.1.0
+# https://github.com/pkozielecki/clean-code-playbook-ai
+#
+# Run it on changed files before committing, never as a build step:
+#   git diff -z --name-only --diff-filter=d HEAD -- '*.swift' | xargs -0 swiftformat
+# Stage new files first, so they're included. Afterwards, stage again only what was already staged.
+
+--swiftversion 6.0
+--exclude **/.build,**/DerivedData,**/SourcePackages,**/Generated,**/Pods,**/Carthage
+
+--indent 4
+--maxwidth 120
+--wraparguments before-first
+--wrapparameters before-first
+--wrapcollections before-first
+
+--self remove
+--importgrouping testable-last
+--stripunusedargs closure-only
+--header ignore
+
+# These default rules undo the kit's conventions: ticketed TODOs, ADR pointers above
+# declarations, and test names like subject_condition_expectedResult.
+--disable todos,docComments,swiftTestingTestCaseNames

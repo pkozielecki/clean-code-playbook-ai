@@ -1,0 +1,68 @@
+# SwiftLint configuration from Clean Code Playbook Kit 0.1.0
+# https://github.com/pkozielecki/clean-code-playbook-ai
+#
+# Run it as a build step, so errors stop the build and warnings show up in Xcode.
+# Rules that change the code's meaning are errors. Everything else is a warning.
+#
+# Test targets that need force unwraps can add their own .swiftlint.yml:
+#   disabled_rules:
+#     - force_unwrapping
+
+excluded:
+  - "**/.build"
+  - "**/DerivedData"
+  - "**/SourcePackages"
+  - "**/Generated"
+  - "**/Pods"
+  - "**/Carthage"
+
+disabled_rules:
+  - todo # replaced by todo_requires_ticket below
+  - trailing_comma # SwiftFormat adds them
+
+opt_in_rules:
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - fatal_error_message
+  - first_where
+  - contains_over_first_not_nil
+  - empty_count
+  - empty_string
+  - private_swiftui_state
+
+force_unwrapping:
+  severity: error
+  # SwiftLint skips URL(string: "...")! and UIImage(named: "...")! by default. Needs 0.64 or later.
+  ignored_literal_argument_functions: []
+
+force_cast: error
+force_try: error
+
+# SwiftFormat puts the brace on its own line after a wrapped condition or signature.
+opening_brace:
+  ignore_multiline_type_headers: true
+  ignore_multiline_statement_conditions: true
+  ignore_multiline_function_signatures: true
+
+line_length:
+  warning: 120
+  error: 200
+  ignores_comments: true
+  ignores_urls: true
+
+custom_rules:
+  test_double_prefix:
+    name: "Test double naming"
+    included: ".*(Tests|TestSupport)/.*\\.swift"
+    regex: '(class|struct|actor) (Mock|Stub|Spy)[A-Z]\w*'
+    message: "Test doubles use the Fake prefix, e.g. FakeBasketService."
+    severity: warning
+
+  todo_requires_ticket:
+    name: "TODO needs a ticket"
+    regex: '(?://+|/\*+)\s*(TODO|FIXME)\b(?!\s*-\s*[A-Z][A-Z0-9]+-\d+:)'
+    match_kinds:
+      - comment
+      - doccomment
+    message: "Name the ticket: // TODO - ABC-123: what and why."
+    severity: warning
