@@ -12,7 +12,7 @@ metadata:
 
 "It builds and the tests pass" is how an agent describes a change it never saw work. A test written after the code, and never seen failing, may not test anything. A snapshot recorded on its first run can't fail. Choose the proof before the code, gather it while you build, and report what you saw, including what you didn't check.
 
-## 1. Write the proof contract before the code
+## 1. Write the proof contract before the code <!-- Clean Code Playbook, tips 4 and 30 -->
 
 For each claim the change makes, write one row:
 

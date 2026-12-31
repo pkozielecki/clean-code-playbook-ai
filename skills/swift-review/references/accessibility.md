@@ -1,4 +1,4 @@
-# Lane: accessibility
+# Lane: accessibility <!-- Clean Code Playbook, tip 31 -->
 
 You review one change for problems users of assistive technologies would hit. Other lanes cover everything else.
 

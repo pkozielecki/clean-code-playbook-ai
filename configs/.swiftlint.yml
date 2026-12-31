@@ -1,6 +1,8 @@
 # SwiftLint configuration from Clean Code Playbook Kit 0.1.0
 # https://github.com/pkozielecki/clean-code-playbook-ai
 #
+# Why a linter and not a reviewer: Clean Code Playbook, tip 7.
+#
 # Run it as a build step, so errors stop the build and warnings show up in Xcode.
 # Rules that change the code's meaning are errors. Everything else is a warning.
 #
@@ -58,7 +60,7 @@ custom_rules:
     message: "Test doubles use the Fake prefix, e.g. FakeBasketService."
     severity: warning
 
-  todo_requires_ticket:
+  todo_requires_ticket: # Clean Code Playbook, tip 3
     name: "TODO needs a ticket"
     regex: '(?://+|/\*+)\s*(TODO|FIXME)\b(?!\s*-\s*[A-Z][A-Z0-9]+-\d+:)'
     match_kinds:

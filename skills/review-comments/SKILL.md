@@ -16,11 +16,11 @@ A review comment's job is to change the code or the author's mind. Comments with
 
 Understand what the change is for: read the ticket and the pull request description. A comment that solves a problem the author doesn't have wastes both your time.
 
-## Start with something specific
+## Start with something specific <!-- Clean Code Playbook, tip 5 -->
 
 Name one thing the change does well, specifically: "Extracting `PriceFormatter` makes the checkout tests much shorter." Not "LGTM, nice work". Specific praise shows you read the code, and the rest of the review lands better.
 
-## Every comment: what, because, suggestion
+## Every comment: what, because, suggestion <!-- Clean Code Playbook, tip 6 -->
 
 Before:
 
@@ -45,7 +45,7 @@ Prefix comments so the author knows what blocks the merge:
 
 Unlabelled comments read as blocking. Keep nits few; if there are many, they're a linter's job.
 
-## Pick your battles
+## Pick your battles <!-- Clean Code Playbook, tips 7 and 8 -->
 
 - **Blocking** - Correctness, crashes, security, data loss, broken module rules, changed logic with no test, controls or information some users can't reach (VoiceOver, large text, colour alone), contradicting an ADR. If a written team standard covers it, link the standard instead of arguing from taste.
 - **Preference** - Naming you'd choose differently, a different but equally valid structure. Say it once, as a suggestion, then let it go.
@@ -53,7 +53,7 @@ Unlabelled comments read as blocking. Keep nits few; if there are many, they're 
 - **More than three replies on one thread** - Stop typing. Call, or write a short proposal or an ADR (skill `adr`). Text threads escalate; conversations resolve.
 - **Not worth blocking the merge** - Merge with a `// TODO - ABC-123:` and a ticket (skill `tech-debt`).
 
-## AI-drafted review findings
+## AI-drafted review findings <!-- Clean Code Playbook, tip 6 -->
 
 Output from an AI reviewer (including the `swift-review` skill) is raw material, not comments to paste:
 

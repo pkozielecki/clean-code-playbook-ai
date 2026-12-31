@@ -30,7 +30,7 @@ public struct NotificationPreferences: Sendable, Equatable {
     }
 }
 
-// Planted: 7 requirements answering three different questions (session, profile,
+// Planted (tip 24): 7 requirements answering three different questions (session, profile,
 // notification settings), named after an implementation instead of a question.
 public protocol UserService: Sendable {
     var currentUser: User? { get }

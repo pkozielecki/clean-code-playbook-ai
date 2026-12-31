@@ -12,13 +12,13 @@ struct Transaction: Identifiable, Sendable {
 final class TransactionListViewModel {
     private(set) var transactions: [Transaction] = []
 
-    func loadTransactions() {
+    func loadTransactions() async {
         transactions = [Transaction(id: UUID(), title: "Coffee", amount: 3.5)]
     }
 }
 
 struct TransactionListView: View {
-    // Planted: the view creates its own view model as a plain property, so every
+    // Planted (tip 28): the view creates its own view model as a plain property, so every
     // parent redraw replaces it with a new, empty one.
     let viewModel = TransactionListViewModel()
 
@@ -26,6 +26,7 @@ struct TransactionListView: View {
         List(viewModel.transactions) { transaction in
             Text(transaction.title)
         }
-        .onAppear { viewModel.loadTransactions() }
+        // Planted: nothing cancels this Task when the view goes away. .task would.
+        .onAppear { Task { await viewModel.loadTransactions() } }
     }
 }

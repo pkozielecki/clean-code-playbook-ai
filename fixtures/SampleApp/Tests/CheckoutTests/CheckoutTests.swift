@@ -10,7 +10,7 @@ struct MockBasketService: BasketLoading {
     }
 }
 
-// Planted: a test name that says nothing about the behaviour.
+// Planted (tip 14): a test name that says nothing about the behaviour.
 @MainActor
 @Test func testCheckout2() async {
     let sut = CheckoutViewModel(basket: MockBasketService(items: [Item(id: "1", name: "Mug", price: 10)]))

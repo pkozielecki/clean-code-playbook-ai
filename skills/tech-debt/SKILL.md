@@ -12,7 +12,7 @@ metadata:
 
 Shortcuts aren't the problem. Shortcuts nobody can find again are. Debt with a ticket is a decision; debt without one is a surprise for whoever comes next.
 
-## Is this shortcut acceptable?
+## Is this shortcut acceptable? <!-- Clean Code Playbook, tips 1 and 2 -->
 
 Don't ask what doing it properly costs. Ask **who pays, and when, if we don't**.
 
@@ -25,7 +25,7 @@ Don't ask what doing it properly costs. Ask **who pays, and when, if we don't**.
 
 If it fails any of these, it isn't a shortcut, it's a defect. Do it properly or cut scope instead.
 
-## Record it
+## Record it <!-- Clean Code Playbook, tip 3 -->
 
 Every shortcut gets both:
 

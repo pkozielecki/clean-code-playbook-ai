@@ -16,7 +16,7 @@ The macros are the easy part. The migration breaks when nobody knows which view 
 
 Observation needs iOS 17, macOS 14, watchOS 10, tvOS 17 or visionOS 1. If the deployment target is lower, stop and say so: migrating only the screens behind `if #available` doubles the state code to maintain.
 
-## 1. Settle ownership first
+## 1. Settle ownership first <!-- Clean Code Playbook, tip 28 -->
 
 For each view model, decide its single owner before touching any code:
 
@@ -43,7 +43,7 @@ If two places create the same view model, or none clearly does, fix that first, 
 
 Remove `import Combine` when nothing else uses it. Any Combine pipeline (`$items.sink`) on a `@Published` property needs a replacement: `didSet` or an `AsyncStream`. `withObservationTracking` isn't one: it fires once, before the value changes, and has to be registered again.
 
-## 3. Avoid the traps
+## 3. Avoid the traps <!-- Clean Code Playbook, tip 28 -->
 
 **A plain property re-creates the view model.**
 

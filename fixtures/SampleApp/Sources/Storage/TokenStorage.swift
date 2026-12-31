@@ -1,7 +1,7 @@
 import Foundation
 import Security
 
-// Planted: Keychain types (CFString, OSStatus) leak through the protocol and its
+// Planted (tip 18): Keychain types (CFString, OSStatus) leak through the protocol and its
 // error, so no caller can use or fake it without knowing it's the Keychain.
 public protocol TokenStorage: Sendable {
     func save(_ token: String, account: String, accessibility: CFString) throws

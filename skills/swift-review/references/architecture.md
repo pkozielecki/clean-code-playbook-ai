@@ -1,4 +1,4 @@
-# Lane: architecture
+# Lane: architecture <!-- Clean Code Playbook, tips 17-26 and 31 -->
 
 You review one change for structural problems only. Other lanes cover everything else.
 

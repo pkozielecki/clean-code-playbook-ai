@@ -11,6 +11,8 @@ Checks:
 - Every skill mentioned as (skill `name`) exists.
 - metadata.version and every "Kit X.Y.Z" header match VERSION.
 - AGENTS.md stays under 60 lines; README lists every skill.
+- Every "Clean Code Playbook, tip N" is a real tip, and a skill's references match its metadata.source.
+- docs/book-map.md lists every tip once and every skill.
 - "N skills" in README.md and CHANGELOG.md matches the number of skill folders.
 """
 
@@ -31,6 +33,8 @@ ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata",
 LINK_PATTERN = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 SKILL_MENTION = re.compile(r"skill `([a-z0-9-]+)`")
 KIT_VERSION = re.compile(r"Clean Code Playbook Kit (\d+\.\d+\.\d+)")
+BOOK_TIPS = range(1, 33)
+BOOK_REFERENCE = re.compile(r"Clean Code Playbook, (tips? [\d,\s-]+(?:and \d+)?)")
 BOOK_URL = "https://swiftandmemes.com/clean-code-playbook/"
 
 errors: list[str] = []
@@ -112,6 +116,36 @@ def check_skill(folder: Path) -> None:
         error(skill_md, "missing the Background line with the book's URL")
 
 
+def tips_in(reference: str) -> set[int]:
+    """'tips 13-15 and 27' -> {13, 14, 15, 27}"""
+    tips: set[int] = set()
+    for first, last in re.findall(r"(\d+)(?:-(\d+))?", reference):
+        tips.update(range(int(first), int(last or first) + 1))
+    return tips
+
+
+def check_book_references(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    found = [tips_in(reference) for reference in BOOK_REFERENCE.findall(text)]
+    for tip in sorted(set().union(*found) - set(BOOK_TIPS)):
+        error(path, f"mentions tip {tip}, the book has {len(BOOK_TIPS)}")
+    if path.name == "SKILL.md" and found:
+        # The first reference is metadata.source, the rest are section headings and the Background line.
+        for tip in sorted(set().union(*found[1:]) - found[0]):
+            error(path, f"refers to tip {tip}, which metadata.source doesn't list")
+
+
+def check_book_map(skill_names: set[str]) -> None:
+    path = ROOT / "docs" / "book-map.md"
+    text = path.read_text(encoding="utf-8")
+    listed = [int(n) for n in re.findall(r"^\| (\d+)\. ", text, re.M)]
+    if listed != list(BOOK_TIPS):
+        error(path, "must list every tip once, in order")
+    for name in sorted(skill_names):
+        if f"`{name}`" not in text:
+            error(path, f"doesn't list skill `{name}`")
+
+
 def check_links(path: Path) -> None:
     text = path.read_text(encoding="utf-8")
     for target in LINK_PATTERN.findall(text):
@@ -139,9 +173,12 @@ def main() -> int:
     for path in versioned:
         if not path.is_file() or ".git" in path.parts:
             continue
+        check_book_references(path)
         for found in KIT_VERSION.findall(path.read_text(encoding="utf-8")):
             if found != VERSION:
                 error(path, f"says Kit {found}, VERSION is {VERSION}")
+
+    check_book_map(skill_names)
 
     agents_md = ROOT / "AGENTS.md"
     agents_lines = agents_md.read_text(encoding="utf-8").count("\n")

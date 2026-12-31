@@ -20,6 +20,8 @@
 
 ## Definition of done
 
+<!-- The reasons behind this list: Clean Code Playbook, tips 3, 10, 14 and 29. -->
+
 - [ ] Under ~500 changed lines, or split into stages (link the previous one)
 - [ ] I've read every line of the diff, and can explain each one
 - [ ] Changed logic has tests named as sentences, and I saw them fail before the fix

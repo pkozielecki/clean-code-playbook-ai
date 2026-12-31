@@ -1,6 +1,8 @@
 # SwiftFormat configuration from Clean Code Playbook Kit 0.1.0
 # https://github.com/pkozielecki/clean-code-playbook-ai
 #
+# Why formatting is a machine's job: Clean Code Playbook, tip 7.
+#
 # Run it on changed files before committing, never as a build step:
 #   git diff -z --name-only --diff-filter=d HEAD -- '*.swift' | xargs -0 swiftformat
 # Stage new files first, so they're included. Afterwards, stage again only what was already staged.

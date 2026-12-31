@@ -1,11 +1,11 @@
-# Lane: testability
+# Lane: testability <!-- Clean Code Playbook, tips 13-16 and 31 -->
 
 You review one change for test coverage and for design that blocks testing. Other lanes cover everything else.
 
 ## Focus
 
 - **Coverage** - Changed or new logic without a test. Bug fixes without a test that would have caught the bug.
-- **Test quality** - Tests that assert nothing meaningful, assert implementation details instead of behaviour, or would still pass if the logic were deleted. Check it: imagine the condition inverted or the function returning early. If every assertion would still pass, it's a finding; suggest a mutation check (skill `prove`).
+- **Test quality** - Tests that assert nothing meaningful, assert implementation details instead of behaviour, or would still pass if the logic were deleted. Check it: imagine the condition inverted or the function returning early. If every assertion would still pass, it's a finding: name the broken code that the test would let through, and suggest a mutation check (skill `prove`).
 - **Test names** - Names that don't read as a specification: `testCheckout2` instead of `total_forGoldTierFirstOrder_compoundsBothDiscounts`. Missing Given, When and Then sections. An `XCTestCase` test method whose name doesn't start with `test` never runs, which is a finding; `test_` before the three-part name is right.
 - **Test doubles** - Doubles that don't follow the project's naming (`Fake` prefix by default). Doubles that reimplement production logic.
 - **Design blockers** - Dependencies created inside a type (`URLSession.shared`, `Date()`, `UserDefaults.standard`, singletons) instead of injected through the initialiser. Expensive or side-effecting defaults for injected dependencies.

@@ -25,7 +25,7 @@ Read everything that exists before asking anything:
 
 Don't ask a question the sources already answer.
 
-## 2. List assumptions and open questions
+## 2. List assumptions and open questions <!-- Clean Code Playbook, tip 30 -->
 
 Write two lists:
 
@@ -38,7 +38,7 @@ Edge cases worth checking every time: empty, one item, very many items, very lon
 
 ## 3. Ask in rounds
 
-Ask 5-8 questions per round, most important first. After each round, update the lists and ask only what's still open. Stop when the remaining questions wouldn't change the code.
+Ask 5-8 questions per round, never more, most important first. Keep the rest for the next round and say how many are waiting. After each round, update the lists and ask only what's still open. Stop when the remaining questions wouldn't change the code.
 
 If the human doesn't know an answer, record it as a decision to make later, with the default you'll use meanwhile.
 
@@ -67,7 +67,7 @@ Summarise in one message:
 
 Ask for an explicit confirmation. If the project keeps feature docs (`docs/features/`, or the folder `AGENTS.md` names), write the confirmed result there from its `_template.md`, or in the shape of the existing files. Then plan the pull requests (skill `pr-prep`).
 
-## When the spec itself is uncertain
+## When the spec itself is uncertain <!-- Clean Code Playbook, tip 4 -->
 
 If the open questions are about whether users want the feature at all, not how it behaves, say so. Suggest validating with a prototype, a feature flag or a TestFlight build before building it properly.
 

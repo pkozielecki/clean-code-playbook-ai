@@ -12,7 +12,7 @@ metadata:
 
 SOLID is useful as four questions about change, not as five rules to apply everywhere. Ask each question only where the answer could change the design.
 
-## Single responsibility: who asks for changes?
+## Single responsibility: who asks for changes? <!-- Clean Code Playbook, tip 21 -->
 
 A type has one responsibility when one group of people (one actor) asks for its changes.
 
@@ -20,7 +20,7 @@ A type has one responsibility when one group of people (one actor) asks for its 
 - More than one: split along those lines. A `ReceiptFormatter` that both formats prices (design) and computes tax (finance) changes for two reasons and breaks for both.
 - Don't split by line count or method count. A long type with one reason to change is fine; two tiny types that always change together should be one.
 
-## Open-closed: where does change actually happen?
+## Open-closed: where does change actually happen? <!-- Clean Code Playbook, tip 22 -->
 
 Add an extension point only on the axis that changes.
 
@@ -28,7 +28,7 @@ Add an extension point only on the axis that changes.
 - That axis gets a protocol or a registry, so a new case is a new type, not an edit to working code. An enum suits a closed set, where you want the compiler to list every `switch` to update.
 - Every other axis stays a plain `switch` or `if`. An extension point on an axis that never changes is speculative generality: it costs reading time forever.
 
-## Liskov substitution: can every conformer stand in?
+## Liskov substitution: can every conformer stand in? <!-- Clean Code Playbook, tip 23 -->
 
 A conformer must honour the protocol's contract, not just its signatures.
 
@@ -66,7 +66,7 @@ A new conformer has to prove it keeps the promise before it ships. A processor t
 
 Updating a dependency or an SDK is the same substitution: same API, new implementation. Cover the swap with integration tests or roll it out behind a feature flag.
 
-## Interface segregation: what question does this protocol answer?
+## Interface segregation: what question does this protocol answer? <!-- Clean Code Playbook, tip 24 -->
 
 - Name the protocol after the question its callers ask (`SessionProvider`: "who is signed in?"). If a new method doesn't fit the name, it belongs in another protocol.
 - More than ~5 requirements is a warning sign. Check which callers use which methods; groups that never overlap are separate protocols.

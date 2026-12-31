@@ -12,7 +12,7 @@ metadata:
 
 Reviewers find real problems in small pull requests and approve large ones out of exhaustion. Keep each pull request under ~500 changed lines, generated code excluded.
 
-## Plan the stages
+## Plan the stages <!-- Clean Code Playbook, tip 29 -->
 
 Before writing code, split the feature into pull requests that each build, pass tests and could ship on their own. A typical order:
 

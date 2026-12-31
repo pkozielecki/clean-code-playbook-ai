@@ -1,5 +1,7 @@
 # ADR-NNN: Short title in the active voice
 
+<!-- Why we write these: Clean Code Playbook, tip 10. -->
+
 - **Status:** Proposed | Accepted | Superseded by ADR-NNN
 - **Supersedes:** ADR-NNN (delete if none)
 - **Date:** YYYY-MM-DD

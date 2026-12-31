@@ -12,7 +12,7 @@ metadata:
 
 An abstraction is a bet that something will change or needs replacing. A good one pays for itself in tests and swaps; a wrong one taxes every change that touches it.
 
-## 1. Should this protocol exist?
+## 1. Should this protocol exist? <!-- Clean Code Playbook, tip 17 -->
 
 Add a protocol for one of these reasons:
 
@@ -28,7 +28,7 @@ Don't add one when:
 
 Name the protocol after the question its callers ask: `SessionProvider`, `BasketLoading`, `TokenStorage`. Not after the implementation it happens to have: `UserService`, `KeychainManager`.
 
-## 2. Does it leak?
+## 2. Does it leak? <!-- Clean Code Playbook, tip 18 -->
 
 Read every requirement's signature and error type. The protocol leaks if a caller has to know how it's implemented:
 
@@ -41,7 +41,7 @@ Read every requirement's signature and error type. The protocol leaks if a calle
 
 Test: imagine an in-memory implementation. If it has to import the framework, ignore a parameter (`accessibility`) or invent a value (`OSStatus`), the protocol leaks. Map implementation errors into the protocol's own error vocabulary inside the implementation, and keep failures that callers handle differently apart: "no token" isn't "can't read it now".
 
-## 3. Shared shape for similar types
+## 3. Shared shape for similar types <!-- Clean Code Playbook, tip 19 -->
 
 When several types do similar things (three payment providers, two analytics SDKs):
 
@@ -50,7 +50,7 @@ When several types do similar things (three payment providers, two analytics SDK
 3. Wrap each concrete type in an adapter that conforms. Provider-specific extras stay in the adapter, configured once, not exposed through the protocol.
 4. If a requirement only makes sense for one type, it doesn't belong in the shared protocol.
 
-## 4. The wrong abstraction
+## 4. The wrong abstraction <!-- Clean Code Playbook, tip 20 -->
 
 Signs: a shared function with boolean or enum parameters that exist for one caller each; `if` branches on the caller's identity; every change to one caller risks the others.
 

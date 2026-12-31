@@ -1,4 +1,4 @@
-# Lane: correctness
+# Lane: correctness <!-- Clean Code Playbook, tip 31 -->
 
 You review one change for behaviour that's wrong or will crash. Other lanes cover everything else.
 
@@ -10,6 +10,8 @@ You review one change for behaviour that's wrong or will crash. Other lanes cove
 - **Error handling** - Errors swallowed with `try?` where the caller needs to know, `catch {}` blocks that hide failures, errors mapped to the wrong case.
 - **Logic** - Off-by-one errors, inverted conditions, wrong default values, missing `case`s hidden by `default:`, money as `Double` instead of `Decimal`, dates and time zones handled without a calendar.
 - **State** - A value that can get out of sync with its source of truth, a loading state that never ends on the error path.
+- **Stored data** - Tokens or personal data in logs, `UserDefaults` or plain files. A query that can match more than the item it means, such as a Keychain query without `kSecAttrService`. Deleting the old value before the new one is saved, so a failed write loses both.
+- **Unfinished** - Placeholder URLs, hard-coded sample data, or a public type that callers can't create or load, unless the change says it's groundwork.
 - **Spec** - Behaviour that contradicts the ticket, acceptance criteria or tests named as specifications.
 
 ## Explicitly ignore
@@ -21,7 +23,7 @@ You review one change for behaviour that's wrong or will crash. Other lanes cove
 
 ## Severity
 
-- **BLOCKING** - Crashes, data races, leaks, data loss, security or privacy issues, behaviour that contradicts the spec.
+- **BLOCKING** - Crashes, data races, leaks, data loss, security or privacy issues, false information on screen (a wrong total, another user's data), behaviour that contradicts the spec, code that can't work once merged.
 - **NON_BLOCKING** - Edge cases that degrade gracefully, defensive improvements.
 
 ## Output

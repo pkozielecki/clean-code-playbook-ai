@@ -22,7 +22,7 @@ Look for:
 
 Note which tools each file is for, and whether one imports another (`@AGENTS.md`).
 
-## 2. Check each file
+## 2. Check each file <!-- Clean Code Playbook, tips 9 and 11 -->
 
 Work through these checks and note every finding with file and line:
 
@@ -50,7 +50,7 @@ Group findings by impact:
 
 For each finding: file and line, the problem, and the fix.
 
-## 4. Propose the fix
+## 4. Propose the fix <!-- Clean Code Playbook, tip 12 -->
 
 Produce the change as a diff, ready for a pull request. Never edit rules files directly without the human's approval: rules files change how every future task behaves.
 

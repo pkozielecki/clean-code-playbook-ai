@@ -12,7 +12,7 @@ metadata:
 
 Rewrites fail because the old app keeps changing while the new one catches up, and because the old code holds years of bug fixes nobody remembers. Migrate in place, one touched file at a time, while still shipping features.
 
-## If someone proposes a rewrite
+## If someone proposes a rewrite <!-- Clean Code Playbook, tip 27 -->
 
 Ask, before anything else:
 
@@ -31,7 +31,7 @@ Add two modules (Swift packages) with strict rules from day one. Together they a
 
 New shared code goes there. A new feature or service gets its own module on top of them. Legacy code may import them; they never import legacy code. One exception to the rules above: a piece moved unchanged may keep using the reactive framework the team is leaving until it's converted. New code may not. SwiftLint, tests and the project's rules apply in full inside these modules from the first commit, even if the legacy target is exempt.
 
-## 2. The move-on-touch rule
+## 2. The move-on-touch rule <!-- Clean Code Playbook, tip 27 -->
 
 One rule, applied in every pull request: whenever someone touches a utility, an extension or a reusable view anywhere in the app, it moves to Common or CommonUI, unless section 3 says to leave it. With tests. If it uses the framework the team is leaving, move it unchanged and convert it later, in its own pull request.
 
@@ -52,7 +52,7 @@ Add the checklist to the pull request template so reviewers check it:
 
 The first moves will be small: a URL builder, spacing constants, a formatter. That's fine. Files nobody touches stay where they are: they're stable. Migration effort follows the work the team does anyway, so the code that changes most gets clean first.
 
-## 3. Know when not to convert
+## 3. Know when not to convert <!-- Clean Code Playbook, tips 13 and 27 -->
 
 Leave a piece alone when:
 

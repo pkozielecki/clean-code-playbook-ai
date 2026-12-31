@@ -1,4 +1,4 @@
-import Checkout // Planted: a feature module importing another feature module.
+import Checkout // Planted (tip 25): a feature module importing another feature module.
 import SwiftUI
 
 public struct LoyaltyView: View {

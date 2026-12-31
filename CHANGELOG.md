@@ -12,4 +12,6 @@ First release.
 - `project-setup`: scans the project read-only (`scan_project.py`), asks short rounds of questions with proposed answers, writes `AGENTS.md`, rules for risky folders, a feature doc template and adapted configs, then checks the result (`scan_project.py --check`).
 - `prove`: evidence-first workflow with a proof contract and `mutation-check.sh`. `AGENTS.md`, `swift-review`, `pr-prep`, `spec-check`, the pull request template and Danger ask for *Proof (observed)* and *Not verified*.
 - `install.sh`, which never overwrites existing files.
+- Book references: section headings, configs and the sample app name the tip they come from, and `docs/book-map.md` lists all 32.
+- `docs/evidence.md`: a small before-and-after on the sample app, with and without the kit, on 2 models, and what it changed in the rules.
 - A fixture package with planted problems, checked in CI.

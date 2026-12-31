@@ -12,7 +12,7 @@ metadata:
 
 Modules are worth it for one reason: they make dependencies visible and enforce them at compile time. That only works if the dependencies point one way and the public surface is small.
 
-## Layers
+## Layers <!-- Clean Code Playbook, tip 25 -->
 
 | Layer | Contains | May import |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ public protocol BasketTotalProviding: Sendable {
 
 Loyalty receives a `BasketTotalProviding` through its configuration. The App target gets Checkout's implementation from `CheckoutFactory`, typed as `any BasketTotalProviding`, and passes it in: the conforming type stays internal.
 
-## Minimal public surface
+## Minimal public surface <!-- Clean Code Playbook, tip 26 -->
 
 Default to `internal`. A module's public API is everything another team has to keep working.
 

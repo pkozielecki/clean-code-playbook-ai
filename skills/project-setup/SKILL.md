@@ -89,7 +89,7 @@ Compare the book's defaults in `AGENTS.md` → House conventions with what the c
 - Feature docs: keep one file per feature in `docs/features/`? *Propose yes, or the folder that already exists.*
 - Which configs to add or adapt: SwiftLint, SwiftFormat, Danger, the pull request template.
 
-## 4. Propose the files
+## 4. Propose the files <!-- Clean Code Playbook, tips 11 and 12 -->
 
 Show everything before writing: new files in full, changed files as diffs. Then wait for an explicit yes.
 

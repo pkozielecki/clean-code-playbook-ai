@@ -2,7 +2,8 @@
 """Flags Swift protocols with more requirements than a limit (default 5).
 
 A protocol that keeps growing usually answers more than one question.
-Split it, and name each part after the question it answers.
+Split it, and name each part after the question it answers
+(Clean Code Playbook, tip 24).
 
 Usage:
     check_protocol_size.py [--limit N] [--strict] [PATH ...]

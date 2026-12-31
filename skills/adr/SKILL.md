@@ -12,7 +12,7 @@ metadata:
 
 Code shows what was decided. It almost never shows why, or what was rejected. An ADR is a one-page answer to "why is it like this?", written while the reasons are still fresh.
 
-## When to write one
+## When to write one <!-- Clean Code Playbook, tip 10 -->
 
 Write an ADR when a decision is:
 

@@ -12,7 +12,7 @@ metadata:
 
 Coverage percentage tells you where tests are, not where they matter. Test where bugs are likely and expensive, and let the tests describe what the code is supposed to do.
 
-## Pick what to test first
+## Pick what to test first <!-- Clean Code Playbook, tip 15 -->
 
 Don't try to test the whole app. Among the untested files, look for the ones that hit three signals at once:
 
@@ -24,7 +24,7 @@ To confirm a file is untested, check the coverage report if the project has one,
 
 Files in that intersection get the next tests. A payment view model that changes weekly and crashes monthly is where the next incident comes from. A CSV export helper nobody has touched in years can wait until someone needs to change it.
 
-## Untested code: pin behaviour first
+## Untested code: pin behaviour first <!-- Clean Code Playbook, tip 13 -->
 
 Before refactoring code without tests, write **characterisation tests**: tests that record what the code does now, right or wrong.
 
@@ -56,7 +56,7 @@ If the code can't run in a test yet, first add the smallest seam, in its own com
 
 Never change structure and behaviour in the same commit.
 
-## Name tests as specifications
+## Name tests as specifications <!-- Clean Code Playbook, tip 14 -->
 
 `subject_condition_expectedResult`, with Given, When and Then sections:
 
@@ -84,7 +84,7 @@ Someone who reads only the test names should understand what the type does. `tes
 
 Use the project's framework. For new tests on Xcode 16 or later, Swift Testing (`@Test`, `#expect`) is the default; XCTest is still needed for UI and performance tests.
 
-## Hard to test means badly designed
+## Hard to test means badly designed <!-- Clean Code Playbook, tip 16 -->
 
 If a test needs swizzling, a real network, a sleep, or an `isRunningTests` flag, the code under test has a hidden dependency. Fix the design, not the test:
 

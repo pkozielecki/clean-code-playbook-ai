@@ -9,7 +9,7 @@ import Foundation
 let danger = Danger()
 let pullRequest = danger.github.pullRequest
 
-// Reviewers engage with 500 lines. They skim 5,000.
+// Reviewers engage with 500 lines. They skim 5,000. (Clean Code Playbook, tip 29)
 let changedLines = (pullRequest.additions ?? 0) + (pullRequest.deletions ?? 0)
 if changedLines > 500 {
     warn(
