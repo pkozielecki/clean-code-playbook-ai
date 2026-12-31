@@ -1,0 +1,7 @@
+{
+  "currency": "EUR",
+  "items": [
+    { "id": "mug", "name": "Mug", "price": 12.50, "quantity": 2 },
+    { "id": "tea", "name": "Loose-leaf tea, 100 g", "price": 8.99, "quantity": 1 }
+  ]
+}

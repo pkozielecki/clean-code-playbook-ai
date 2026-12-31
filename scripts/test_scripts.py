@@ -19,6 +19,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import check_reference_app  # noqa: E402
+
 SCAN = ROOT / "skills" / "project-setup" / "scripts" / "scan_project.py"
 MUTATE = ROOT / "skills" / "prove" / "scripts" / "mutation-check.sh"
 CHURN = ROOT / "skills" / "test-strategy" / "scripts" / "churn.sh"
@@ -305,6 +309,46 @@ class ChurnTests(unittest.TestCase):
             result = self.churn(shallow)
         self.assertEqual(result.returncode, 1)
         self.assertIn("shallow clone", result.stderr)
+
+
+class ReferenceAppTests(unittest.TestCase):
+    def problems(self, file: str = "", old: str = "", new: str = "") -> list[str]:
+        """Checks a copy of the app, with one piece of text replaced."""
+        with tempfile.TemporaryDirectory() as folder:
+            app = Path(folder, "ReferenceApp")
+            shutil.copytree(check_reference_app.APP, app, ignore=shutil.ignore_patterns(".build"))
+            if file:
+                text = (app / file).read_text()
+                self.assertIn(old, text)
+                (app / file).write_text(text.replace(old, new, 1))
+            return check_reference_app.check(app)
+
+    def test_referenceApp_asShipped_followsItsRules(self):
+        self.assertEqual(self.problems(), [])
+
+    def test_referenceApp_whenARuleIsBroken_isReported(self):
+        broken = [
+            ("Sources/Loyalty/LoyaltyView.swift", "import SwiftUI", "import Checkout\nimport SwiftUI", "may not depend on"),
+            ("Package.swift", '"BasketAPI", dependencies: ["Core"', '"BasketAPI", dependencies: ["Core", "BasketStorage"', "may not"),
+            ("Sources/Checkout/CheckoutViewModel.swift", "@Observable\nfinal class", "@Observable\npublic final class", "public"),
+            ("Sources/Checkout/CheckoutViewModel.swift", "    enum Phase", "    package enum Phase", "public"),
+            ("Sources/Checkout/CheckoutFactory.swift", "    @MainActor", "    public static let version = 1\n\n    @MainActor", "nothing else"),
+            ("Sources/Checkout/CheckoutViewModel.swift", "import Core", "@preconcurrency import Loyalty", "may not"),
+            ("Sources/Core/Basket.swift", "import Foundation", "import BasketAPI", "Core (Core) may not"),
+            ("Sources/Checkout/CheckoutTexts.swift", "extension BasketLoadError", "@MainActor public enum Texts {}\nextension BasketLoadError", "public"),
+            ("Package.swift", '.target(name: "Loyalty")', '.target(name: "Loyalty", dependencies: ["Core"])', "declared but not imported"),
+            ("docs/features/basket.md", "- `total_forEmptyBasket_isZero`\n", "", "a test with no acceptance criterion"),
+            ("Tests/CoreTests/BasketTests.swift", "@Test func total_forEmpty", "// @Test func total_forEmpty", "with no test"),
+            ("Tests/CoreTests/BasketTests.swift", "@Test func total_forEmpty", "@Test(.disabled()) func total_forEmpty", "never run"),
+            ("Tests/CoreTests/BasketTests.swift", "struct BasketTests", "@Suite(.disabled()) struct BasketTests", "never run"),
+            ("Tests/BasketAPITests/RemoteBasketLoaderTests.swift", "keepsBasketLoadingContract(sut)", "true", "contract"),
+            ("docs/adr/001-modules-point-down.md", "ADR-001", "ADR-009", "doesn't exist"),
+            ("AGENTS.md", "- Force unwrap,", "- Sometimes force unwrap,", "rules differ"),
+            ("Sources/BasketStorage/OfflineBasketLoader.swift", "adr/002-", "adr/009-", "doesn't exist"),
+        ]
+        for file, old, new, expected in broken:
+            with self.subTest(file=file, new=new):
+                self.assertIn(expected, " ".join(self.problems(file, old, new)))
 
 
 if __name__ == "__main__":

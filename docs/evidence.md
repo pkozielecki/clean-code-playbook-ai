@@ -91,6 +91,8 @@ To check that the rules weren't just learning the sample app, Haiku also reviewe
 
 With all 3 changes, every review ran the lanes. Every planted problem that should block a merge in the second app was a *must fix*, and so were the leaked types, the stale total and the Keychain query in the sample.
 
+**Round 5.** Finding problems is half the job. The other half is staying quiet when there's nothing to find. On 31 December 2026, Opus and Haiku each reviewed [`fixtures/ReferenceApp`](../fixtures/EXPECTED.md#referenceapp) once, with the kit and without knowing that it's meant to be the good example. Neither called anything a *must fix*. They reported 2 and 4 *should fix* findings. 3 of those 6 led to a change in the app or its docs. The others were the size of the change, a README that the test setup had left out, and a view condition with no test.
+
 ## What this does and doesn't show
 
 - A strong model is already careful. Without the kit, Opus found the stale total, the Keychain query and the checkout that no app can create, and called all 3 blockers.

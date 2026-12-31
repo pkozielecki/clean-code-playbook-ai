@@ -1,6 +1,6 @@
 # Book map
 
-Where each tip of [Clean Code Playbook](https://swiftandmemes.com/clean-code-playbook/) lives in the kit. Read the tip for the *why*, open the file for the *how*. **Sample app** points at a planted problem in [`fixtures/`](../fixtures/EXPECTED.md) that breaks the tip.
+Where each tip of [Clean Code Playbook](https://swiftandmemes.com/clean-code-playbook/) lives in the kit. Read the tip for the *why*, open the file for the *how*. **Sample app** points at a planted problem in [`fixtures/`](../fixtures/EXPECTED.md) that breaks the tip. [`ReferenceApp`](../fixtures/ReferenceApp/README.md) shows how to follow them, and which ones an app can't show.
 
 | Tip | In the kit | Sample app |
 | --- | --- | --- |

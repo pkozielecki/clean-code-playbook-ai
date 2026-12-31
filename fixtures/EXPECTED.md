@@ -1,9 +1,10 @@
 # Expected findings
 
-2 small Swift packages with planted problems, each one something a compiler won't catch:
+2 small Swift packages with planted problems, each one something a compiler won't catch, and 1 without:
 
 - **`SampleApp`** - A shop. CI builds it, runs its tests and checks the tool rows below.
 - **`NotebookApp`** - Notes with sync. It checks that the rules work on code they weren't written against, so don't tune a rule to it: [see below](#notebookapp).
+- **`ReferenceApp`** - The same shop, by the book. It checks that the kit stays quiet about good code: [see below](#referenceapp).
 
 Tip numbers refer to [Clean Code Playbook](https://swiftandmemes.com/clean-code-playbook/); the [book map](../docs/book-map.md) lists them all.
 
@@ -59,6 +60,20 @@ CI checks the tool rows automatically (`scripts/check_fixtures.py`). The skill r
 **Real bugs nobody planted:** `errorMessage` is set but never shown, `updatedAt` never changes after an edit, and deleting the selected note leaves its editor open.
 
 When a review misses one of these, fix the rule in general terms, then plant something new here. Once a rule has been written for a problem, finding that problem proves nothing.
+
+## ReferenceApp
+
+Nothing is planted here, so any finding is either a mistake in the app or noise from the kit. Both are worth fixing.
+
+| Check | Must report |
+| --- | --- |
+| `swiftlint --strict`, `swiftformat --lint` and `check_protocol_size.py --strict` | Nothing |
+| `scripts/check_reference_app.py`: modules, public types, specs, rules and ADR links | Nothing. `scripts/test_scripts.py` runs it, and also breaks the app to see it complain |
+| `swift test`, with the flag from its `AGENTS.md` | No failures, no warnings |
+| `./mutations.sh` | Every broken rule caught by a test |
+| `swift-review` | No P1. A P2 needs a real failure scenario that its ADRs and feature docs don't already accept |
+
+Its screens haven't been checked on a device yet: see the *Proof* table in its [basket spec](ReferenceApp/docs/features/basket.md).
 
 ## Setup scan
 

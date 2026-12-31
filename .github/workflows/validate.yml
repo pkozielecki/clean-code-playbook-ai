@@ -86,3 +86,7 @@ jobs:
       - name: Build and test the second fixture
         working-directory: fixtures/NotebookApp
         run: swift test
+
+      - name: Build and test the reference app
+        working-directory: fixtures/ReferenceApp
+        run: swift test --explicit-target-dependency-import-check error
