@@ -1,6 +1,6 @@
 # Book map
 
-Where each tip of [Clean Code Playbook](https://swiftandmemes.com/clean-code-playbook/) lives in the kit. Read the tip for the *why*, open the file for the *how*. **Sample app** points at a planted problem in [`fixtures/SampleApp`](../fixtures/EXPECTED.md) that breaks the tip.
+Where each tip of [Clean Code Playbook](https://swiftandmemes.com/clean-code-playbook/) lives in the kit. Read the tip for the *why*, open the file for the *how*. **Sample app** points at a planted problem in [`fixtures/`](../fixtures/EXPECTED.md) that breaks the tip.
 
 | Tip | In the kit | Sample app |
 | --- | --- | --- |
@@ -28,14 +28,14 @@ Where each tip of [Clean Code Playbook](https://swiftandmemes.com/clean-code-pla
 | 17. Abstractions let you delay the decisions you can't make yet | `abstraction-check` | |
 | 18. If you can't swap it, it isn't an abstraction | `abstraction-check` | `TokenStorage.swift` |
 | 19. Look for the shared shape before you assume there isn't one | `abstraction-check` | |
-| 20. The wrong abstraction costs more than duplication | `abstraction-check` | |
+| 20. The wrong abstraction costs more than duplication | `abstraction-check` | `NoteFormatter.swift` |
 | **6. SOLID & Separation of Concerns** | | |
 | 21. Single responsibility means 1 reason to change, not 1 job | `solid-check` | |
 | 22. Open-closed is a bet on what will change, not a promise that nothing will | `solid-check` | |
 | 23. The compiler checks the signatures. Liskov is about the behaviour | `solid-check` | |
 | 24. Name a protocol after the question it answers | `solid-check`, `check_protocol_size.py` | `UserService.swift` |
 | **7. Architecture & Modularity** | | |
-| 25. Dependencies should never point up | `module-design` | `LoyaltyView.swift` |
+| 25. Dependencies should never point up | `module-design` | `LoyaltyView.swift`, `SyncService.swift` |
 | 26. Every `public` keyword is a promise | `module-design` | |
 | 27. Don't rewrite the app. Give new code a better place to go | `legacy-migration` | |
 | 28. Before migrating to `@Observable`, decide who owns each view model | `observable-migration` | `TransactionListView.swift` |

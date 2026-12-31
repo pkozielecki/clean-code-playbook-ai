@@ -81,7 +81,7 @@ The Keychain rule was written after seeing the miss. Finding it now shows that t
 - `swift-review` goes through each lane's list to the end, and compares its *should fix* findings with the lane's list of blockers.
 - A finding about a weak test names the broken code that the test would let through.
 
-To check that the rules weren't just learning the sample app, Haiku also reviewed a second one: a notes app with 10 different planted problems, written before these runs.
+To check that the rules weren't just learning the sample app, Haiku also reviewed a second one: [`fixtures/NotebookApp`](../fixtures/EXPECTED.md#notebookapp), a notes app with 10 different planted problems, written before these runs.
 
 | Haiku, with the kit | Sample app | Second app |
 | --- | --- | --- |
@@ -103,4 +103,4 @@ With all 3 changes, every review ran the lanes. Every planted problem that shoul
 - Round 1 used an older sample and older rules, and wasn't scored blind: 7 of 10 without the kit, 9 with it, on Opus. Don't compare it with the table above.
 - Bigger codebases, long sessions and other vendors' models weren't tested.
 
-Try it yourself: copy `fixtures/SampleApp`, delete the `// Planted` comments, and run the same 2 prompts.
+Try it yourself: copy `fixtures/SampleApp` or `fixtures/NotebookApp`, delete the `// Planted` comments, and run the same 2 prompts.

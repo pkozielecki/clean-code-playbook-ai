@@ -8,7 +8,7 @@ SWIFTLINT_JSON is the output of:
     swiftlint lint --config configs/.swiftlint.yml --reporter json \
         fixtures/SampleApp/Sources fixtures/SampleApp/Tests
 
-The protocol-size check runs directly on fixtures/SampleApp.
+The protocol-size check runs directly on fixtures/SampleApp and fixtures/NotebookApp.
 See fixtures/EXPECTED.md for the full list of planted problems.
 """
 
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FIXTURE = ROOT / "fixtures" / "SampleApp"
+FIXTURES = [ROOT / "fixtures" / "SampleApp", ROOT / "fixtures" / "NotebookApp"]
 sys.path.insert(0, str(ROOT / "configs" / "scripts"))
 
 import check_protocol_size  # noqa: E402
@@ -44,7 +44,7 @@ def check_lint(report_path: Path) -> list[str]:
 
 def check_protocols() -> list[str]:
     findings = []
-    for path in check_protocol_size.swift_files([str(FIXTURE)]):
+    for path in check_protocol_size.swift_files([str(fixture) for fixture in FIXTURES]):
         findings += check_protocol_size.find_protocols(path, path.read_text(encoding="utf-8"))
     flagged = {f.name for f in findings if f.count > 5}
     failures = []

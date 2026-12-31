@@ -40,6 +40,17 @@ Agents load the right skill when a task needs it. You can also call one yourself
 
 The [book map](docs/book-map.md) shows which rule comes from which tip.
 
+## 2 apps, broken on purpose
+
+Small SwiftUI packages with problems planted in them. They look reasonable, and they shouldn't get past a review.
+
+| App | What it does | What it illustrates |
+| --- | --- | --- |
+| [`SampleApp`](fixtures/SampleApp) | A shop: basket, loyalty points, token storage | The book's tips, broken: a feature importing a feature, a leaky protocol, a view model nobody owns |
+| [`NotebookApp`](fixtures/NotebookApp) | Notes with an editor and sync | Everyday bugs: a crash on an empty list, a save that fails silently, a token in the log |
+
+Use them to see the rules in real code: each problem has a `// Planted` comment. Or delete the comments, run `/swift-review`, and compare the result with the [expected findings](fixtures/EXPECTED.md). They also keep the kit honest: a rule that improves on the first app has to work on the second one too.
+
 ## The book
 
 32 tips from real projects, in 8 chapters, beginner to advanced. It's a free EPUB for newsletter subscribers: [get the book](https://swiftandmemes.com/clean-code-playbook/), or read [chapter 2, Code Review](https://swiftandmemes.com/clean-code-playbook/sample/pdf/) first, no email needed.

@@ -14,4 +14,4 @@ First release.
 - `install.sh`, which never overwrites existing files.
 - Book references: section headings, configs and the sample app name the tip they come from, and `docs/book-map.md` lists all 32.
 - `docs/evidence.md`: a small before-and-after on the sample app, with and without the kit, on 2 models, and what it changed in the rules.
-- A fixture package with planted problems, checked in CI.
+- 2 fixture packages with planted problems: `SampleApp`, checked in CI, and `NotebookApp`, for testing the review rules on code they weren't written against.

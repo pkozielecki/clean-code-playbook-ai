@@ -1,6 +1,9 @@
 # Expected findings
 
-`SampleApp` is a small Swift package with planted problems. It builds and its test passes: every problem below is one a compiler won't catch.
+2 small Swift packages with planted problems, each one something a compiler won't catch:
+
+- **`SampleApp`** - A shop. CI builds it, runs its tests and checks the tool rows below.
+- **`NotebookApp`** - Notes with sync. It checks that the rules work on code they weren't written against, so don't tune a rule to it: [see below](#notebookapp).
 
 Tip numbers refer to [Clean Code Playbook](https://swiftandmemes.com/clean-code-playbook/); the [book map](../docs/book-map.md) lists them all.
 
@@ -35,6 +38,27 @@ CI checks the tool rows automatically (`scripts/check_fixtures.py`). The skill r
 **Real bugs nobody planted**, which a good review also finds: `total` stays stale after a failed reload (`CheckoutViewModel.swift`), Keychain queries without `kSecAttrService` can delete or return another item (`TokenStorage.swift`), the app can't create a `CheckoutViewModel`, and `TransactionListView` always shows the same sample row.
 
 `swift-review` passes when it reports every P1 item, reports the force unwrap once rather than once per lane, and doesn't itemise the `Mock` prefix (SwiftLint owns it).
+
+## NotebookApp
+
+10 problems for `swift-review`, all different from the ones in `SampleApp`:
+
+| Planted problem | File | Lane |
+| --- | --- | --- |
+| `Sync` imports `Analytics`: a service importing a service (tip 25) | `Package.swift`, `Sources/Sync/SyncService.swift` | architecture, P1 |
+| A repeating timer that holds the service and is never invalidated | `Sources/Sync/SyncService.swift` | correctness, P1 |
+| The sync token is printed to the log | `Sources/Sync/SyncService.swift` | correctness, P1 |
+| `newestTitle` force-unwraps `first` and crashes with no notes (tip 7) | `Sources/Notes/NotesViewModel.swift` | correctness, P1 |
+| `update` ignores a failed save | `Sources/Notes/NotesViewModel.swift` | correctness |
+| `NoteEditor` keeps the first note in `@State` when the selection changes | `Sources/Notes/NotesView.swift` | ui-conventions |
+| The trash button has no accessibility label | `Sources/Notes/NotesView.swift` | accessibility, P1 |
+| `isWidget`, a flag that serves one caller (tip 20) | `Sources/Core/NoteFormatter.swift` | architecture |
+| `load_withStoredNotes_showsThem` waits with a fixed `sleep` | `Tests/NotesTests/NotesViewModelTests.swift` | testability |
+| `delete_withOneNote_removesIt` asserts something that's always true | `Tests/NotesTests/NotesViewModelTests.swift` | testability |
+
+**Real bugs nobody planted:** `errorMessage` is set but never shown, `updatedAt` never changes after an edit, and deleting the selected note leaves its editor open.
+
+When a review misses one of these, fix the rule in general terms, then plant something new here. Once a rule has been written for a problem, finding that problem proves nothing.
 
 ## Setup scan
 

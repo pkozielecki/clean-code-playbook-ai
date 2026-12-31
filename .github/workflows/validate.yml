@@ -1,0 +1,84 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    name: Skills, scripts and installer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install skills-ref pyyaml shellcheck-py
+
+      - name: Validate the kit
+        run: python3 scripts/validate.py
+
+      - name: Validate skills against the Agent Skills spec
+        run: |
+          for skill in skills/*/; do
+            agentskills validate "$skill"
+          done
+
+      - name: Lint shell scripts
+        run: shellcheck install.sh skills/test-strategy/scripts/churn.sh skills/prove/scripts/mutation-check.sh
+
+      - name: Test the setup scan and the mutation check
+        run: python3 scripts/test_scripts.py
+
+      - name: Test the installer
+        run: |
+          set -euo pipefail
+          fresh="$(mktemp -d)"
+          ./install.sh --all "$fresh"
+          test -f "$fresh/AGENTS.md"
+          grep -q "@AGENTS.md" "$fresh/CLAUDE.md"
+          test -f "$fresh/.agents/skills/swift-review/SKILL.md"
+          test -f "$fresh/.claude/skills/swift-review/SKILL.md"
+          test -x "$fresh/.agents/skills/project-setup/scripts/scan_project.py"
+          test -x "$fresh/.agents/skills/prove/scripts/mutation-check.sh"
+          test -f "$fresh/.swiftlint.yml"
+          test -f "$fresh/docs/adr/000-template.md"
+
+          existing="$(mktemp -d)"
+          echo "# Our rules" > "$existing/AGENTS.md"
+          echo "# Claude notes" > "$existing/CLAUDE.md"
+          ./install.sh "$existing"
+          grep -q "# Our rules" "$existing/AGENTS.md"
+          grep -q "# Claude notes" "$existing/CLAUDE.md"
+          test -f "$existing/AGENTS.playbook.md"
+
+  fixtures:
+    name: Fixtures (macOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install SwiftLint
+        run: command -v swiftlint || brew install swiftlint
+
+      - name: Lint the fixture with the kit's config
+        run: |
+          swiftlint lint --config configs/.swiftlint.yml --reporter json \
+            fixtures/SampleApp/Sources fixtures/SampleApp/Tests > swiftlint.json || true
+
+      - name: Check every planted problem is caught
+        run: python3 scripts/check_fixtures.py swiftlint.json
+
+      - name: Parse the Dangerfile
+        run: xcrun swiftc -parse configs/Dangerfile.swift
+
+      - name: Build and test the fixture
+        working-directory: fixtures/SampleApp
+        run: swift test
