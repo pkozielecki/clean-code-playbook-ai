@@ -9,10 +9,11 @@ struct BasketView: View {
     var body: some View {
         List {
             if let notice {
-                Text(notice.text)
+                Section { NoticeRow(notice: notice) }
             }
             if basket.items.isEmpty {
-                Text("Your basket is empty.")
+                ContentUnavailableView("Your basket is empty", systemImage: "basket")
+                    .listRowBackground(Color.clear)
             } else {
                 items
                 summary
@@ -35,13 +36,40 @@ struct BasketView: View {
     private var summary: some View {
         Section {
             PriceRow(title: "Total", detail: nil, price: formatted(basket.total))
-                .font(.headline)
-            Button("Loyalty points", action: onShowLoyalty)
+                .font(.title2.bold())
+            Button("Loyalty points", systemImage: "star", action: onShowLoyalty)
         }
     }
 
     private func formatted(_ amount: Decimal) -> String {
         amount.formatted(.currency(code: basket.currencyCode))
+    }
+}
+
+private struct NoticeRow: View {
+    let notice: CheckoutViewModel.Notice
+
+    var body: some View {
+        Label {
+            Text(notice.text)
+        } icon: {
+            Image(systemName: symbol).foregroundStyle(color)
+        }
+        .listRowBackground(color.opacity(0.2))
+    }
+
+    private var symbol: String {
+        switch notice {
+        case .offline: "wifi.slash"
+        case .refreshFailed: "exclamationmark.triangle.fill"
+        }
+    }
+
+    private var color: Color {
+        switch notice {
+        case .offline: .gray
+        case .refreshFailed: .orange
+        }
     }
 }
 
@@ -52,14 +80,14 @@ private struct PriceRow: View {
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            HStack {
+            HStack(alignment: .firstTextBaseline) {
                 text
                 Spacer()
-                Text(price)
+                Text(price).monospacedDigit()
             }
             VStack(alignment: .leading) { // Large text: the price moves below the name.
                 text
-                Text(price)
+                Text(price).monospacedDigit()
             }
         }
         .accessibilityElement(children: .combine)
@@ -69,7 +97,9 @@ private struct PriceRow: View {
         VStack(alignment: .leading) {
             Text(title)
             if let detail {
-                Text(detail).font(.subheadline)
+                Text(detail)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
             }
         }
     }

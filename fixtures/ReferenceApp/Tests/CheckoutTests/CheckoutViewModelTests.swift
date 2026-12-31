@@ -148,6 +148,29 @@ struct CheckoutViewModelTests {
         #expect(sut.loadRequest != firstRequest)
     }
 
+    @Test func refresh_whenPulled_lastsUntilTheLoadEnds() async {
+        // Given
+        let sut = CheckoutViewModel(loader: FakeBasketLoader(.success(.fixture())))
+        let firstRequest = sut.loadRequest
+        let deadline = ContinuousClock.now + .seconds(10)
+        var hasEnded = false
+
+        // When: the shopper pulls the list, which asks the view for a load.
+        Task {
+            await sut.refresh()
+            hasEnded = true
+        }
+        while sut.loadRequest == firstRequest, ContinuousClock.now < deadline { await Task.yield() }
+        let endedBeforeTheLoad = hasEnded
+        await sut.load()
+
+        while !hasEnded, ContinuousClock.now < deadline { await Task.yield() }
+
+        // Then
+        #expect(!endedBeforeTheLoad)
+        #expect(hasEnded)
+    }
+
     @Test func load_whileRetrying_showsLoadingInsteadOfTheFailure() async {
         // Given
         let phases = PhaseLog()

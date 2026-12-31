@@ -7,15 +7,28 @@ struct BasketFailureView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label(error.title, systemImage: "exclamationmark.triangle")
+            Label(error.title, systemImage: symbol)
         } description: {
             Text(error.advice)
         } actions: {
             Button("Try again", action: onRetry)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+        }
+    }
+
+    private var symbol: String {
+        switch error {
+        case .offline: "wifi.slash"
+        case .unavailable: "exclamationmark.triangle"
         }
     }
 }
 
-#Preview {
+#Preview("Offline") {
     BasketFailureView(error: .offline, onRetry: {})
+}
+
+#Preview("Server failure") {
+    BasketFailureView(error: .unavailable, onRetry: {})
 }

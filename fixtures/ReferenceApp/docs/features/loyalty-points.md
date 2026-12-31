@@ -32,7 +32,7 @@ Getting there and back:
 - Empty state: an empty basket has no points button, so the screen never opens with nothing to show.
 - Errors and offline: none. The points come from the total already on screen.
 - Accessibility: the points and their explanation are read together.
-- Platforms: runs on macOS 14. The module also supports iOS 17, but there's no iOS app here to run it in.
+- Platforms: iOS 17, where the sheet opens at half height and can be pulled up, and macOS 14.
 
 ## Data
 

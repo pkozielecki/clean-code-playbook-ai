@@ -21,6 +21,7 @@ struct ShopView: View {
                     configuration: LoyaltyConfiguration(basketTotal: total),
                     onFinish: flow.finish
                 )
+                .presentationDetents([.medium, .large])
             }
         }
     }

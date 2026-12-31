@@ -21,6 +21,7 @@ struct CheckoutView: View {
                 BasketView(basket: loaded.basket, notice: viewModel.notice) {
                     onFinish(.loyaltyRequested(total: loaded.basket.total))
                 }
+                .refreshable { await viewModel.refresh() }
             }
         }
         .navigationTitle("Basket")

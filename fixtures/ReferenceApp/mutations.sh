@@ -60,6 +60,9 @@ rule Sources/Checkout/CheckoutTexts.swift 'offline. This is your basket from \(S
 rule Sources/Checkout/CheckoutTexts.swift 'refresh. This is your basket from \(Self.format(savedAt))' 'refresh'
 rule Sources/Checkout/CheckoutViewModel.swift 'loadRequest += 1' 'loadRequest += 0'
 
+rule Sources/Checkout/CheckoutViewModel.swift '        for await _ in loadEnd {}' ''
+rule Sources/Checkout/CheckoutViewModel.swift '        pull?.finish()' ''
+
 # Where the app connects
 rule Sources/ShopApp/ShopConfiguration.swift '["http", "https"].contains(scheme)' '!scheme.isEmpty'
 rule Sources/ShopApp/ShopConfiguration.swift 'url.host()?.isEmpty == false' 'url.host() != nil'

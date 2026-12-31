@@ -30,6 +30,7 @@ Refreshing:
 - `refresh_whenItFails_keepsTheBasketAndSaysSo`
 - `refresh_whenItFailsOnSavedBasket_stillShowsItsDate`
 - `refresh_afterFailedOne_clearsTheNotice`
+- `refresh_whenPulled_lastsUntilTheLoadEnds`
 
 The saved basket:
 
@@ -81,8 +82,9 @@ The server's address, for developers:
 
 - Empty state: says that the basket is empty. No total, no points button.
 - Errors and offline: a failed first load explains itself and offers a retry. A failed refresh keeps the basket on screen and says that it may be out of date, or when it was saved.
+- Refreshing: the toolbar button, ⌘R, or pulling the list down.
 - Accessibility: each row is read as one element. The result of every load is announced.
-- Platforms: runs on macOS 14. The modules also support iOS 17, but there's no iOS app here to run them in.
+- Platforms: iOS 17 (`iOS/ReferenceApp.xcodeproj`) and macOS 14 (`swift run`).
 
 ## Data
 

@@ -6,6 +6,8 @@ The shop from [`SampleApp`](../SampleApp), by the book. Open the 2 side by side 
 
 Shows a basket and its total, falls back to the last saved basket when there's no connection, and shows the loyalty points the basket would earn.
 
+![ReferenceApp running on iOS: loads a basket with 2 items totalling €33.99, opens the Loyalty points sheet showing 3 points and its explanation, keeps the basket with an orange notice when the server returns HTTP 500, shows a grey offline notice with the saved date and time when the connection drops, and clears the notice once back online.](../../docs/images/reference-app.gif)
+
 ```
 ShopApp                      connects everything, decides which screen is on show
 ├── Checkout, Loyalty        features: a factory, a configuration and a result, nothing else public
@@ -56,6 +58,8 @@ And in another:
 ```bash
 SHOP_API_URL=http://localhost:8000 swift run ShopApp
 ```
+
+For iOS, open `iOS/ReferenceApp.xcodeproj` and run it in the simulator, with the same server. After a change to `iOS/project.yml`, run `xcodegen generate` in `iOS/`.
 
 Stop the server and refresh: the basket stays, with a note that it may be out of date. Now restart the app, still without the server. It shows a failure, not the saved basket: [that's on purpose](docs/adr/002-saved-basket-only-when-offline.md). To see the saved basket, open the *Saved basket* preview in `BasketView.swift`.
 

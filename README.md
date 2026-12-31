@@ -52,6 +52,8 @@ Small SwiftUI packages. 2 are broken on purpose, 1 is by the book:
 
 Open `SampleApp` and `ReferenceApp` side by side to see each choice in real code. Or delete the `// Planted` comments from a broken one, run `/swift-review`, and compare the result with the [expected findings](fixtures/EXPECTED.md). They also keep the kit honest: it has to find the problems in the first 2, and stay quiet about the third.
 
+<img src="docs/images/reference-app.gif" width="560" alt="ReferenceApp running on iOS: loads a basket with 2 items totalling €33.99, opens the Loyalty points sheet showing 3 points and its explanation, keeps the basket with an orange notice when the server returns HTTP 500, shows a grey offline notice with the saved date and time when the connection drops, and clears the notice once back online.">
+
 ## The book
 
 32 tips from real projects, in 8 chapters, beginner to advanced. It's a free EPUB for newsletter subscribers: [get the book](https://swiftandmemes.com/clean-code-playbook/), or read [chapter 2, Code Review](https://swiftandmemes.com/clean-code-playbook/sample/pdf/) first, no email needed.

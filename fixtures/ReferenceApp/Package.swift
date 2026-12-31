@@ -5,6 +5,13 @@ import PackageDescription
 let package = Package(
     name: "ReferenceApp",
     platforms: [.iOS(.v17), .macOS(.v14)],
+    products: [
+        .library(name: "Checkout", targets: ["Checkout"]),
+        .library(name: "Loyalty", targets: ["Loyalty"]),
+        .library(name: "BasketAPI", targets: ["BasketAPI"]),
+        .library(name: "BasketStorage", targets: ["BasketStorage"]),
+        .library(name: "Core", targets: ["Core"]),
+    ],
     targets: [
         // App
         .executableTarget(name: "ShopApp", dependencies: ["Checkout", "Loyalty", "BasketAPI", "BasketStorage", "Core"]),

@@ -23,6 +23,7 @@ final class CheckoutViewModel {
 
     private var loaded: LoadedBasket?
     private var failure: BasketLoadError?
+    @ObservationIgnored private var pull: AsyncStream<Void>.Continuation?
     @ObservationIgnored private let loader: any BasketLoading
 
     init(loader: any BasketLoading) {
@@ -49,6 +50,15 @@ final class CheckoutViewModel {
         loadRequest += 1
     }
 
+    /// For pull to refresh, whose spinner stays until this returns. It only waits: `.task(id:)` still owns the load,
+    /// so SwiftUI can cancel a pull without leaving a load half done.
+    func refresh() async {
+        let (loadEnd, continuation) = AsyncStream.makeStream(of: Void.self)
+        pull = continuation
+        reload()
+        for await _ in loadEnd {}
+    }
+
     func load() async {
         isLoading = true
         do {
@@ -62,5 +72,6 @@ final class CheckoutViewModel {
             failure = error as? BasketLoadError ?? .unavailable
         }
         isLoading = false
+        pull?.finish()
     }
 }
